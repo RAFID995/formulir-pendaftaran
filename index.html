@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Formulir Pendaftaran</title>
+
+  <!-- Supabase -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:Arial, sans-serif;
+    }
+
+    body{
+      background:#f1f5f9;
+      padding:20px;
+    }
+
+    .container{
+      max-width:700px;
+      margin:auto;
+      background:white;
+      padding:25px;
+      border-radius:12px;
+      box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    }
+
+    h2{
+      text-align:center;
+      margin-bottom:20px;
+      color:#1e293b;
+    }
+
+    h3{
+      margin-top:20px;
+      margin-bottom:10px;
+      color:#334155;
+    }
+
+    input, select{
+      width:100%;
+      padding:12px;
+      margin-top:8px;
+      border:1px solid #cbd5e1;
+      border-radius:8px;
+      outline:none;
+    }
+
+    input:focus, select:focus{
+      border-color:#3b82f6;
+    }
+
+    button{
+      width:100%;
+      padding:12px;
+      border:none;
+      border-radius:8px;
+      margin-top:15px;
+      font-size:16px;
+      cursor:pointer;
+    }
+
+    .btn-simpan{
+      background:#22c55e;
+      color:white;
+    }
+
+    .btn-print{
+      background:#3b82f6;
+      color:white;
+    }
+
+    @media print{
+      button{
+        display:none;
+      }
+
+      body{
+        background:white;
+      }
+
+      .container{
+        box-shadow:none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2>FORMULIR PENDAFTARAN</h2>
+
+  <h3>Data Siswa</h3>
+
+  <input type="text" id="nama_lengkap" placeholder="Nama Lengkap">
+  <input type="text" id="nama_panggilan" placeholder="Nama Panggilan">
+
+  <select id="jenis_kelamin">
+    <option value="">Pilih Jenis Kelamin</option>
+    <option value="Laki-laki">Laki-laki</option>
+    <option value="Perempuan">Perempuan</option>
+  </select>
+
+  <input type="text" id="tempat_lahir" placeholder="Tempat Lahir">
+  <input type="date" id="tanggal_lahir">
+
+  <input type="number" id="anak_ke" placeholder="Anak Ke">
+  <input type="number" id="jumlah_saudara" placeholder="Jumlah Saudara Kandung">
+
+  <h3>Data Orang Tua</h3>
+
+  <input type="text" id="nama_ayah" placeholder="Nama Ayah">
+  <input type="text" id="nama_ibu" placeholder="Nama Ibu">
+
+  <h3>Alamat Rumah</h3>
+
+  <input type="text" id="jalan" placeholder="Jalan">
+  <input type="text" id="desa" placeholder="Desa/Kelurahan">
+  <input type="text" id="kecamatan" placeholder="Kecamatan">
+  <input type="text" id="kabupaten" placeholder="Kabupaten/Provinsi">
+  <input type="text" id="no_telp" placeholder="No Telepon">
+
+  <h3>Data Sekolah</h3>
+
+  <input type="text" id="nama_sekolah" placeholder="Nama Sekolah">
+  <input type="text" id="kelas" placeholder="Kelas">
+  <input type="text" id="alamat_sekolah" placeholder="Alamat Sekolah">
+
+  <h3>Biaya</h3>
+
+  <input type="number" id="biaya_pendaftaran" placeholder="Biaya Pendaftaran">
+  <input type="number" id="infaq_bulanan" placeholder="Infaq Bulanan">
+  <input type="number" id="uang_makan" placeholder="Uang Makan / Bulan">
+  <input type="number" id="uang_jajan" placeholder="Titip Uang Jajan / Bulan">
+
+  <button class="btn-simpan" onclick="simpan()">
+    Simpan Data
+  </button>
+
+  <button class="btn-print" onclick="printData()">
+    Print Formulir
+  </button>
+
+</div>
+
+<script>
+
+const client = window.supabase.createClient(
+  "https://mdhycxcrnovzsirptiiw.supabase.co",
+  "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im1kaHljeGNybm92enNpcnB0aWl3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzgwNDU5MDUsImV4cCI6MjA5MzYyMTkwNX0.GBDiw7GUXOBbvpQxn_cdUWgbDNZaGENTLOPamhiqVQA"
+);
+
+async function simpan() {
+
+  const dataForm = {
+
+    nama_lengkap: document.getElementById("nama_lengkap").value,
+    nama_panggilan: document.getElementById("nama_panggilan").value,
+    jenis_kelamin: document.getElementById("jenis_kelamin").value,
+
+    tempat_lahir: document.getElementById("tempat_lahir").value,
+    tanggal_lahir: document.getElementById("tanggal_lahir").value,
+
+    anak_ke: parseInt(document.getElementById("anak_ke").value) || 0,
+    jumlah_saudara: parseInt(document.getElementById("jumlah_saudara").value) || 0,
+
+    nama_ayah: document.getElementById("nama_ayah").value,
+    nama_ibu: document.getElementById("nama_ibu").value,
+
+    jalan: document.getElementById("jalan").value,
+    desa: document.getElementById("desa").value,
+    kecamatan: document.getElementById("kecamatan").value,
+    kabupaten: document.getElementById("kabupaten").value,
+    no_telp: document.getElementById("no_telp").value,
+
+    nama_sekolah: document.getElementById("nama_sekolah").value,
+    kelas: document.getElementById("kelas").value,
+    alamat_sekolah: document.getElementById("alamat_sekolah").value,
+
+    biaya_pendaftaran: parseInt(document.getElementById("biaya_pendaftaran").value) || 0,
+    infaq_bulanan: parseInt(document.getElementById("infaq_bulanan").value) || 0,
+    uang_makan: parseInt(document.getElementById("uang_makan").value) || 0,
+    uang_jajan: parseInt(document.getElementById("uang_jajan").value) || 0
+
+  };
+
+  const { data, error } = await client
+    .from("pendaftaran")
+    .insert([dataForm]);
+
+  console.log(data);
+  console.log(error);
+
+  if(error){
+    alert("Gagal menyimpan: " + error.message);
+  } else {
+    alert("✅ Data berhasil disimpan!");
+
+    document.querySelectorAll("input").forEach(input => {
+      input.value = "";
+    });
+
+    document.getElementById("jenis_kelamin").value = "";
+  }
+
+}
+
+function printData(){
+  window.print();
+}
+
+</script>
+
+</body>
+</html>
